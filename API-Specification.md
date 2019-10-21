@@ -1,3 +1,85 @@
+## API: Show Summary Timesheet
+### คำอธิบาย
+แสดงสรุปผลค่าจ้างทั้งหมดในเดือนปีที่กำหนด
+
+### URL: /showSummaryTimesheet
+### METHOD: POST
+
+#### Request
+##### Body
+```json
+{
+    "year": 2018,
+    "month": 12
+}
+```
+
+| **Name**  | **Type**     | **Description**  |
+|---------|----------|--------|
+| year | integer | เลข ID ของสมาชิก |
+| month | integer | ปีคริตศักราชที่ทำการเพิ่มค่าจ้าง |
+
+#### Response
+##### Body
+```json
+// Success (status code: 200)
+[{
+    "id": "001201812siam_chamnankit",
+    "member_id": "001",
+    "member_name_th": "ประธาน ด่านสกุลเจริญกิจ",
+    "month": 12,
+    "year": 2018,
+    "company": "siam_chamnankit",
+    "coaching": 85000.00,
+    "training": 30000.00,
+    "other": 40000.00,
+    "total_incomes": 155000.00,
+    "salary": 80000.00,
+    "income_tax_1": 5000.00,
+    "social_security": 0.00,
+    "net_salary": 75000.00,
+    "wage": 75000.00,
+    "income_tax_53_percentage": 10,
+    "income_tax_53": 7500.00,
+    "net_wage": 67500.00,
+    "net_transfer": 142500.00,
+    "status_checking_transfer": "รอการตรวจสอบ",
+    "date_transfer": "",
+    "comment": ""
+}]
+```
+
+#### Error response
+```json
+// Failed (status code: 500)
+```
+
+| **Name**  | **Type**     | **Description**  |
+|---------|----------|--------|
+| id | integer | ลำดับของ TransactionTimesheet |
+| member_id | string | เลข ID ของสมาชิก |
+| month | integer | เดือนที่แสดงผลสรุปรวม  |
+| year | integer | ปีคริตศักราชที่แสดงผลสรุปรวม |
+| company | string | บริษัท |
+| member_name_th | string | ชื่อสมาชิกภาษาไทย |
+| coaching | decimal(10,2) | รายได้รวมจากค่าจ้าง Coaching |
+| training | decimal(10,2) | รายได้รวมจากค่าจ้าง Training |
+| other | decimal(10,2) | รายได้รวมจากค่าจ้างอื่น |
+| total_incomes | decimal(10,2) | ผลรวมของรายได้ทั้งหมด |
+| salary | decimal(10,2) | เงินเดือน |
+| income_tax_1 | decimal(10,2) | ภาษีที่หัก ณ ที่จ่าย ภ.ง.ด.1 |
+| social_security | decimal(10,2) | ค่าประกันสังคม |
+| net_salary | decimal(10,2) | ยอดสุทธิเงินเดือน |
+| wage | decimal(10,2) | เงินค่าจ้าง |
+| income_tax_53_percentage | integer | ร้อยละภาษีที่หัก ณ ที่จ่าย ภ.ง.ด.53 |
+| income_tax_53 | decimal(10,2) | ภาษีที่หัก ณ ที่จ่าย ภ.ง.ด.53 |
+| net_wage | decimal(10,2) | ยอดสุทธิค่าจ้าง |
+| net_transfer | decimal(10,2) | ยอดโอนเงินสุทธิ |
+| status_checking_transfer | string | สถานะการตรวจสอบ |
+| date_transfer | TIMESTAMP | วันที่โอนเงิน |
+| comment | string | หมายเหตุ |
+
+
 ## API: Create Income
 ### คำอธิบาย
 บันทึกเงินค่าจ้างรายวันลง database
@@ -58,7 +140,7 @@
 
 #### Error response
 ```json
-// Failed (status code: 400)
+// Failed (status code: 500)
 ```
 
 ## API : Calculate Payment Summary
@@ -92,5 +174,5 @@
 
 #### Error response
 ```json
-// Failed (status code: 400)
+// Failed (status code: 500)
 ```
