@@ -16,8 +16,8 @@
 
 | **Name**  | **Type**     | **Description**  |
 |---------|----------|--------|
-| year | integer | เลข ID ของสมาชิก |
-| month | integer | ปีคริตศักราชที่ทำการเพิ่มค่าจ้าง |
+| year | integer | ปีคริตศักราชที่แสดงผลสรุปรวม |
+| month | integer | เดือนที่แสดงผลสรุปรวม |
 
 #### Response
 ##### Body
