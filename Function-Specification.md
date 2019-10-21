@@ -44,7 +44,7 @@
 
 **Step** :
 
-1. ดึงข้อมูลสรุปผลค่าจ้างใน Database `Transactions` ด้วย `year, month`
+1. ดึงข้อมูลสรุปผลค่าจ้างใน Database `transactions` ด้วย `year, month`
 2. แปลงข้อมูลสรุปค่าจ้างทั้งหมดใส่ struct `TransactionTimesheet`
 
 **Output** : `TransactionTimesheet`
@@ -77,3 +77,63 @@
 | NetWage | 67500.00 |
 | NetTransfer | 142500.00 |
 | StatusCheckingTransfer | รอการตรวจสอบ |
+
+# API: Create Income
+## 1. Function name : CreateIncomeHandler
+**Input** : `IncomeRequest`
+
+**Step** :
+
+1. แปลงข้อมูลที่รับจาก API เข้า struct `IncomeRequest`
+2. ส่งข้อมูลเพื่อบันทึกค่าจ้างรายวันที่ได้รับมาลง Database โดยเรียกฟังก์ชัน `CreateIncome(year, month, memberID, incomes)`
+
+**Output** : `error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| Year | 2018 |
+| Month | 12 |
+| MemberID | 001 |
+| Incomes | Object |
+| Day | 28 |
+| StartTimeAM | 09:00:00 |
+| EndTimeAM | 12:00:00 |
+| StartTimePM | 13:00:00 |
+| EndTimePM | 18:00:00 |
+| Overtime | 0 |
+| TotalHours | 08:00:00 |
+| CoachingCustomerCharging | 15000.00 |
+| CoachingPaymentRate | 10000.00 |
+| TrainingWage | 0.00 |
+| OtherWage | 0.00 |
+| Company | siam_chamnankit |
+| Description | 2 Days Agile Project Management |
+
+## 2. Function name : CreateIncome
+**Input** : `year, month, memberID, incomes`
+
+**Step** :
+
+1. บันทึกข้อมูลค่าจ้างรายวันใส่ Database `incomes` ด้วย `year, month, memberID, incomes`
+
+**Output** : `error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| Year | 2018 |
+| Month | 12 |
+| MemberID | 001 |
+| Incomes | Object |
+| Day | 28 |
+| StartTimeAM | 09:00:00 |
+| EndTimeAM | 12:00:00 |
+| StartTimePM | 13:00:00 |
+| EndTimePM | 18:00:00 |
+| Overtime | 0 |
+| TotalHours | 08:00:00 |
+| CoachingCustomerCharging | 15000.00 |
+| CoachingPaymentRate | 10000.00 |
+| TrainingWage | 0.00 |
+| OtherWage | 0.00 |
+| Company | siam_chamnankit |
+| Description | 2 Days Agile Project Management |
