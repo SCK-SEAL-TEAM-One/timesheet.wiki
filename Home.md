@@ -5,8 +5,8 @@
 4. POST NAME : /showSummaryTimesheetByID
 
 ## Function Specification
-1. API ShowSummaryTimesheet
-2. API AddIncomeItem
+1. API [ShowSummaryTimesheet](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/Function-Specification#api-show-summary-timesheet)
+2. API [AddIncomeItem](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/Function-Specification#api-create-income)
 3. API CalculatePaymentSummary
 4. API ShowSummaryTimesheetByID
 
