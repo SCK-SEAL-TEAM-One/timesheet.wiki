@@ -1,0 +1,17 @@
+## API Specification
+1. POST NAME : /showSummaryTimesheet
+2. POST NAME : /addIncomeItem
+3. POST NAME : /calculatePayment
+4. POST NAME : /showSummaryTimesheetByID
+
+## Function Specification
+1. API ShowSummaryTimesheet
+2. API AddIncomeItem
+3. API CalculatePaymentSummary
+4. API ShowSummaryTimesheetByID
+
+## Data Dictionary
+1. members
+2. timesheets
+3. transactions
+4. incomes
