@@ -1,6 +1,6 @@
 ## API Specification
 1. POST NAME : /showSummaryTimesheet
-2. POST NAME : /addIncomeItem
+2. POST NAME : [/addIncomeItem](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/API-Specification#api-create-income)
 3. POST NAME : /calculatePayment
 4. POST NAME : /showSummaryTimesheetByID
 
