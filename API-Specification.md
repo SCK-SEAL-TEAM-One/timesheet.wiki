@@ -76,7 +76,7 @@
 | net_wage | decimal(10,2) | ยอดสุทธิค่าจ้าง |
 | net_transfer | decimal(10,2) | ยอดโอนเงินสุทธิ |
 | status_checking_transfer | string | สถานะการตรวจสอบ |
-| date_transfer | TIMESTAMP | วันที่โอนเงิน |
+| date_transfer | string | วันที่โอนเงิน |
 | comment | string | หมายเหตุ |
 
 
