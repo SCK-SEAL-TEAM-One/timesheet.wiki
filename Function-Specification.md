@@ -138,7 +138,7 @@
 | Company | siam_chamnankit |
 | Description | 2 Days Agile Project Management |
 
-# API: Calaulate Payment
+# API: Calculate Payment Summary
 ## 1. Function name : CalculatePaymentHandler
 **Input** : `CalculatePaymentRequest`
 
