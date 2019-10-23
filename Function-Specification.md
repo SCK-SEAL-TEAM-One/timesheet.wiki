@@ -137,3 +137,61 @@
 | OtherWage | 0.00 |
 | Company | siam_chamnankit |
 | Description | 2 Days Agile Project Management |
+
+# API: Calaulate Payment
+## 1. Function name : CalculatePaymentHandler
+**Input** : `CalculatePaymentRequest`
+
+**Step** :
+
+1. แปลงข้อมูลที่รับจาก API เข้า struct `CalculatePaymentRequest`
+2. ดึงข้อมูลสรุปค่าจ้างรายวันในเดือนปีนั้น โดยเรียกฟังก์ชัน `GetIncomes(memberID, year, month)`
+3. คำนวณสรุปผลค่าจ้างทั้งหมดในเดือนปีนั้น โดยเรียกฟังก์ชัน `CalculatePayment(incomeList)`
+4. บันทึกสรุปผลค่าจ้างทั้งหมดในเดือนปีนั้นลง Database `timesheets` โดยเรียกฟังก์ชัน `UpdateTimesheet(payments, memberID, year, month)`
+5. ดึงข้อมูลของพนักงานออกมาจาก Database `members` โดยเรียกฟังก์ชัน `GetMemberByID(memberID)`
+6. คำนวณสรุปผลรายได้สุทธิทั้งหมดในเดือนปีนั้นตามบริษัทที่สังกัด โดยเรียกฟังก์ชัน `CalculatePaymentSummary(memberList, incomeList, year, month)`
+7. บันทึกรายได้สุทธิทั้งหมดในเดือนปีนั้นตามบริษัทที่สังกัดลง Database `transactions` โดยเรียกฟังก์ชัน `VerifyTransactionTimsheet(transactionTimesheetList)`
+
+**Output** : `error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| MemberID | 001 |
+| Year | 2018 |
+| Month | 12 |
+
+## 2. Function name : GetIncomes
+**Input** : `memberID, year, month`
+
+**Step** :
+
+1. ดึงข้อมูลค่าจ้างรายวันในเดือนปีนั้นใน Database `incomes` ด้วย `memberID, year, month`
+2. นำข้อมูลค่าจ้างรายวันทั้งหมดใส่ struct `Incomes`
+
+**Output** : `incomeList, error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| MemberID | 006 |
+| Year | 2018 |
+| Month | 12 |
+
+| **Output**  | **Example**  |
+| -------------|:------------|
+| incomeList | list |
+| ID | 58 |
+| MemberID | 006 |
+| Month | 12 |
+| Year | 2018 |
+| StartTimeAM | 09:00:00 |
+| EndTimeAM | 12:00:00 |
+| StartTimePM | 13:00:00 |
+| EndTimePM | 18:00:00 |
+| Overtime | 0 |
+| TotalHours | 08:00:00 |
+| CoachingCustomerCharging | 0.00 |
+| CoachingPaymentRate | 0.00 |
+| TrainingWage | 0.00 |
+| OtherWage | 0.00 |
+| Company | shuhari |
+| Description | work at TN |
