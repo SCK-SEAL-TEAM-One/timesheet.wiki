@@ -7,7 +7,7 @@
 ## Function Specification
 1. API [ShowSummaryTimesheet](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/Function-Specification#api-show-summary-timesheet)
 2. API [AddIncomeItem](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/Function-Specification#api-create-income)
-3. API [CalculatePaymentSummary](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/Function-Specification#api-calaulate-payment)
+3. API [CalculatePaymentSummary](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/Function-Specification#api-calculate-payment-summary)
 4. API ShowSummaryTimesheetByID
 
 ## Data Dictionary
