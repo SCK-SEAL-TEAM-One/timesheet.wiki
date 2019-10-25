@@ -241,3 +241,238 @@
 | TotalTrainigWage | 40000.00 |
 | TotalOtherWage | 195000.00 |
 | PaymentWage | 13:00:00 |
+
+## 4. Function name : CalculateTotalHours
+**Input** : `incomeList`
+
+**Step** :
+
+1. นำ `incomeList` มาวนลูปเพื่อหาจำนวนชั่วโมงทำงานในแต่ละวัน
+2. นำจำนวนชั่วโมงการทำงานทั้งหมดมาจัดรูปแบบให้เป็น `HH:mm:ss`
+
+**Output** : `totalHours`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| incomeList | list |
+| ID | 58 |
+| MemberID | 006 |
+| Month | 12 |
+| Year | 2018 |
+| StartTimeAM | 09:00:00 |
+| EndTimeAM | 12:00:00 |
+| StartTimePM | 13:00:00 |
+| EndTimePM | 18:00:00 |
+| Overtime | 0 |
+| TotalHours | 08:00:00 |
+| CoachingCustomerCharging | 0.00 |
+| CoachingPaymentRate | 0.00 |
+| TrainingWage | 0.00 |
+| OtherWage | 0.00 |
+| Company | shuhari |
+| Description | work at SCK |
+
+| **Output**  | **Example**  |
+| TotalHours | 120:00:00 |
+
+## 5. Function name : CalculateTotalCoachingCustomerCharging
+**Input** : `incomeList`
+
+**Step** :
+
+1. นำ `incomeList` มาวนลูปเพื่อบวกค่า Coaching Customer Charging
+
+**Output** : `totalCoachingCustomerCharging`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| incomeList | list |
+| ID | 59 |
+| MemberID | 001 |
+| Month | 12 |
+| Year | 2019 |
+| StartTimeAM | 09:00:00 |
+| EndTimeAM | 12:00:00 |
+| StartTimePM | 13:00:00 |
+| EndTimePM | 18:00:00 |
+| Overtime | 0 |
+| TotalHours | 08:00:00 |
+| CoachingCustomerCharging | 15000.00 |
+| CoachingPaymentRate | 10000.00 |
+| TrainingWage | 0.00 |
+| OtherWage | 0.00 |
+| Company | shuhari |
+| Description | work at SCK |
+
+| **Output**  | **Example**  |
+| TotalCoachingCustomerCharging | 80000.00 |
+
+## 6. Function name : CalculateTotalCoachingPaymentRate
+**Input** : `incomeList`
+
+**Step** :
+
+1. นำ `incomeList` มาวนลูปเพื่อบวกค่า Coaching Payment Rate
+
+**Output** : `totalCoachingPaymentRate`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| incomeList | list |
+| ID | 58 |
+| MemberID | 003 |
+| Month | 12 |
+| Year | 2019 |
+| StartTimeAM | 09:00:00 |
+| EndTimeAM | 12:00:00 |
+| StartTimePM | 13:00:00 |
+| EndTimePM | 18:00:00 |
+| Overtime | 0 |
+| TotalHours | 08:00:00 |
+| CoachingCustomerCharging | 15000.00 |
+| CoachingPaymentRate | 10000.00 |
+| TrainingWage | 0.00 |
+| OtherWage | 0.00 |
+| Company | shuhari |
+| Description | work at SCK |
+
+| **Output**  | **Example**  |
+| TotalCoachingPaymentRate | 60000.00 |
+
+## 7. Function name : CalculateTotalTrainingWage
+**Input** : `incomeList`
+
+**Step** :
+
+1. นำ `incomeList` มาวนลูปเพื่อบวกค่า Training Wage
+
+**Output** : `totalTrainingWage`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| incomeList | list |
+| ID | 101 |
+| MemberID | 001 |
+| Month | 12 |
+| Year | 2019 |
+| StartTimeAM | 09:00:00 |
+| EndTimeAM | 12:00:00 |
+| StartTimePM | 13:00:00 |
+| EndTimePM | 18:00:00 |
+| Overtime | 0 |
+| TotalHours | 08:00:00 |
+| CoachingCustomerCharging | 0.00 |
+| CoachingPaymentRate | 0.00 |
+| TrainingWage | 10000.00 |
+| OtherWage | 0.00 |
+| Company | shuhari |
+| Description | work at SCK |
+
+| **Output**  | **Example**  |
+| TotalTrainingWage | 40000.00 |
+
+## 8. Function name : CalculateTotalOtherWage
+**Input** : `incomeList`
+
+**Step** :
+
+1. นำ `incomeList` มาวนลูปเพื่อบวกค่า Other Wage
+
+**Output** : `totalOtherWage`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| incomeList | list |
+| ID | 10 |
+| MemberID | 002 |
+| Month | 12 |
+| Year | 2019 |
+| StartTimeAM | 09:00:00 |
+| EndTimeAM | 12:00:00 |
+| StartTimePM | 13:00:00 |
+| EndTimePM | 18:00:00 |
+| Overtime | 0 |
+| TotalHours | 08:00:00 |
+| CoachingCustomerCharging | 0.00 |
+| CoachingPaymentRate | 0.00 |
+| TrainingWage | 0.00 |
+| OtherWage | 5000.00 |
+| Company | shuhari |
+| Description | work at SCK |
+
+| **Output**  | **Example**  |
+| TotalOtherWage | 5000.00 |
+
+## 9. Function name : CalculateTotalPaymentWage
+**Input** : `coachingPaymentRate, trainingWage, otherWage`
+
+**Step** :
+
+1. นำ `coachingPaymentRate, trainingWage, otherWage` มาบวกกันจะได้ `paymentWage`
+
+**Output** : `paymentWage`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| CoachingPaymentRate | 85000.00 |
+| TrainingWage | 70000.00 |
+| OtherWage | 40000.00 |
+
+| **Output**  | **Example**  |
+| PaymentWage | 195000.00 |
+
+## 10. Function name : UpdateTimesheet
+**Input** : `timesheet, memberID, year, month`
+
+**Step** :
+
+1. นำ `memberID, year, month` มาต่อกันเป็น `timesheetID`
+2. บันทึก `timesheet` หรือสรุปผลค่าจ้างทั้งหมดลง Database `timesheets` ด้วย `timesheetID`
+
+**Output** : `error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| MemberID | 006 |
+| Month | 12 |
+| Year | 2018 |
+| Timesheet | Object |
+| TotalHours | 16:00:00 |
+| TotalCoachingCustomerCharging | 130000.00 |
+| TotalCoachingCustomerCharging | 85000.00 |
+| TotalCoachingPaymentRate | 70000.00 |
+| TotalTrainigWage | 40000.00 |
+| TotalOtherWage | 195000.00 |
+| PaymentWage | 13:00:00 |
+
+## 11. Function name : GetMemberByID
+**Input** : `memberID`
+
+**Step** :
+
+1. ดึงข้อมูลพนักงานใน Database `members` ด้วย `memberID`
+2. นำข้อมูลค่าจ้างรายวันทั้งหมดใส่ struct `Member`
+
+**Output** : `Member`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| MemberID | 001 |
+
+| **Output**  | **Example**  |
+| -------------|:------------|
+| Member | list |
+| MemberID | 001 |
+| Company | siam_chamnankit |
+| MemberNameTH | ประธาน ด่านสกุลเจริญกิจ |
+| MemberNameENG | Prathan Dansakulcharoenkit |
+| Email | prathan@scrum123.com |
+| OvertimeRate | 0.00 |
+| RatePerDay | 15000.00 |
+| RatePerHour | 1875.00 |
+| Salary | 80000.00 |
+| IncomeTax1 | 5000.00 |
+| SocialSecurity | 0.00 |
+| IncomeTax53Percentage | 10 |
+| TravelExpense | 0.00 |
+
