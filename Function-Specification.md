@@ -476,3 +476,72 @@
 | IncomeTax53Percentage | 10 |
 | TravelExpense | 0.00 |
 
+## 12. Function name : CalculatePaymentSummary
+**Input** : `memberList, incomeList, year, month`
+
+**Step** :
+
+1. ดึงข้อมูลพนักงานใน Database `members` ด้วย `memberID`
+2. นำข้อมูลค่าจ้างรายวันทั้งหมดใส่ struct `Member`
+
+**Output** : `TransactionTimesheetList`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| incomeList | list |
+| ID | 10 |
+| MemberID | 001 |
+| Month | 12 |
+| Year | 2019 |
+| StartTimeAM | 09:00:00 |
+| EndTimeAM | 12:00:00 |
+| StartTimePM | 13:00:00 |
+| EndTimePM | 18:00:00 |
+| Overtime | 0 |
+| TotalHours | 08:00:00 |
+| CoachingCustomerCharging | 15000.00 |
+| CoachingPaymentRate | 10000.00 |
+| TrainingWage | 0.00 |
+| OtherWage | 0.00 |
+| Company | shuhari |
+| Description |  2 Days Agile Project Management |
+| MemberList | list |
+| MemberID | 001 |
+| Company | siam_chamnankit |
+| MemberNameTH | ประธาน ด่านสกุลเจริญกิจ |
+| MemberNameENG | Prathan Dansakulcharoenkit |
+| Email | prathan@scrum123.com |
+| OvertimeRate | 0.00 |
+| RatePerDay | 15000.00 |
+| RatePerHour | 1875.00 |
+| Salary | 80000.00 |
+| IncomeTax1 | 5000.00 |
+| SocialSecurity | 0.00 |
+| IncomeTax53Percentage | 10 |
+| TravelExpense | 0.00 |
+| Year | 2019 |
+| Month | 12 |
+
+| **Output**  | **Example**  |
+| -------------|:------------|
+| TransactionTimesheet | list |
+| ID | 001201912siam_chamnankit |
+| MemberID | 001 |
+| MemberNameTH | ประธาน ด่านสกุลเจริญกิจ |
+| Month | 12 |
+| Year | 2019 |
+| Company | siam_chamnankit |
+| Coaching | 85000.00 |
+| Training | 30000.00 |
+| Other | 40000.00 |
+| TotalIncomes | 155000.00 |
+| Salary | 80000.00 |
+| IncomeTax1 | 5000.00 |
+| SocialSecurity | 0.00 |
+| NetSalary | 75000.00 |
+| Wage | 75000.00 |
+| IncomeTax53Percentage | 10 |
+| IncomeTax53 | 7500.00 |
+| NetWage | 67500.00 |
+| NetTransfer | 142500.00 |
+| StatusCheckingTransfer | รอการตรวจสอบ |
