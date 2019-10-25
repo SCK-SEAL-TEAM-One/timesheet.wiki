@@ -17,7 +17,7 @@
 
 | **Output**  | **Example**  |
 | -------------|:------------|
-| TransactionTimesheet | Object |
+| TransactionTimesheet | list |
 | ID | 001201812siam_chamnankit |
 | MemberID | 001 |
 | MemberNameTH | ประธาน ด่านสกุลเจริญกิจ |
