@@ -481,10 +481,19 @@
 
 **Step** :
 
-1. ดึงข้อมูลพนักงานใน Database `members` ด้วย `memberID`
-2. นำข้อมูลค่าจ้างรายวันทั้งหมดใส่ struct `Member`
+1. วนลูปตามจำนวนใน `memberList` 
+2. คำนวณจำนวนเงินค่า Coaching Payment Rate ทั้งหมดตามบริษัทที่สังกัด โดยเรียกฟังก์ชัน `calculateTotalCoachingPaymentRateByCompany(incomeList, company)`
+3. คำนวณจำนวนเงินค่า Training Wage ทั้งหมดตามบริษัทที่สังกัด  โดยเรียกฟังก์ชัน `calculateTotalTrainingWageByCompany(incomeList, company)`
+4. คำนวณจำนวนเงินค่า Other Wage ทั้งหมดตามบริษัทที่สังกัด  โดยเรียกฟังก์ชัน `calculateTotalOtherWageByCompany(incomeList, company, travelExpense)`
+5. คำนวณจำนวนเงินรวมค่าจ้างที่ได้รับจาก Coaching Payment Rate, Training Wage, Other Wage ตามบริษัทที่สังกัด โดยเรียกฟังก์ชัน `calculateTotalPaymentWage(totalCoachingPaymentRate, totalTrainingWage, totalOtherWage)`
+6. คำนวณจำนวนเงินเดือนสุทธิ โดยเรียกฟังก์ชัน `calculateNetSalary(salary, incomeTax1, socialSecurity)`
+7. คำนวณจำนวนเงินค่าจ้าง โดยเรียกฟังก์ชัน `calculateWage(paymentWage, salary)`
+8. คำนวณจำนวนเงินค่าหัก ณ ที่จ่าย ภ.ง.ด.53 โดยเรียกฟังก์ชัน `calculateIncomeTax53(wage, incomeTax53Percentage)`
+9. คำนวณจำนวนเงินค่าจ้างสุทธิ โดยเรียกฟังก์ชัน `calculateNetWage(incomeTax53Percentage, paymentWage, salary)`
+10. คำนวณจำนวนยอดโอนเงินสุทธิ โดยเรียกฟังก์ชัน `calculateNetTransfer(netSalary, netWage)`
+11. นำข้อมูลสรุปค่าจ้างทั้งหมดใส่ struct `TransactionTimesheet`
 
-**Output** : `TransactionTimesheetList`
+**Output** : `TransactionTimesheet`
 
 | **Input**  | **Example**  |
 | -------------|:------------|
