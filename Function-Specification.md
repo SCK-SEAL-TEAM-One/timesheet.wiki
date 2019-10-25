@@ -195,3 +195,49 @@
 | OtherWage | 0.00 |
 | Company | shuhari |
 | Description | work at SCK |
+
+## 3. Function name : CalculatePayment
+**Input** : `incomeList`
+
+**Step** :
+
+1. คำนวณจำนวนชั่วโมงทำงานทั้งหมด โดยเรียกฟังก์ชัน `calculateTotalHours(incomeList)`
+2. คำนวณจำนวนเงินค่า Coaching Customer Charging ทั้งหมด โดยเรียกฟังก์ชัน `calculateTotalCoachingCustomerCharging(incomeList)`
+3. คำนวณจำนวนเงินค่า Coaching Payment Rate ทั้งหมด  โดยเรียกฟังก์ชัน `calculateTotalCoachingPaymentRate(incomeList)`
+4. คำนวณจำนวนเงินค่า Training Wage ทั้งหมด  โดยเรียกฟังก์ชัน `calculateTotalTrainingWage(incomeList)`
+5. คำนวณจำนวนเงินค่า Other Wage ทั้งหมด โดยเรียกฟังก์ชัน `calculateTotalOtherWage(incomeList)`
+6. คำนวณจำนวนเงินรวมค่าจ้างที่ได้รับจาก Coaching Payment Rate, Training Wage, Other Wage โดยเรียกฟังก์ชัน `calculateTotalPaymentWage(totalCoachingPaymentRate, totalTrainingWage, totalOtherWage)`
+7. นำข้อมูลสรุปค่าจ้างทั้งหมดใส่ struct `Timesheet`
+
+**Output** : `Timesheet`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| incomeList | list |
+| ID | 58 |
+| MemberID | 006 |
+| Month | 12 |
+| Year | 2018 |
+| StartTimeAM | 09:00:00 |
+| EndTimeAM | 12:00:00 |
+| StartTimePM | 13:00:00 |
+| EndTimePM | 18:00:00 |
+| Overtime | 0 |
+| TotalHours | 08:00:00 |
+| CoachingCustomerCharging | 0.00 |
+| CoachingPaymentRate | 0.00 |
+| TrainingWage | 0.00 |
+| OtherWage | 0.00 |
+| Company | shuhari |
+| Description | work at SCK |
+
+| **Output**  | **Example**  |
+| -------------|:------------|
+| Timesheet | Object |
+| TotalHours | 16:00:00 |
+| TotalCoachingCustomerCharging | 130000.00 |
+| TotalCoachingCustomerCharging | 85000.00 |
+| TotalCoachingPaymentRate | 70000.00 |
+| TotalTrainigWage | 40000.00 |
+| TotalOtherWage | 195000.00 |
+| PaymentWage | 13:00:00 |
