@@ -1,0 +1,1 @@
+![](https://github.com/SCK-SEAL-TEAM-One/timesheet/blob/master/ui/Architecture.png)
