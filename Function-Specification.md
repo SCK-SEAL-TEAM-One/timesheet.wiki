@@ -194,4 +194,4 @@
 | TrainingWage | 0.00 |
 | OtherWage | 0.00 |
 | Company | shuhari |
-| Description | work at TN |
+| Description | work at SCK |
