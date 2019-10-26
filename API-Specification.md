@@ -215,7 +215,7 @@
     "incomes": [{
         "id":61,
         "member_id":"003",
-        "month":12,"year":2019,
+        "month":12,"year":2018,
         "day":1,
         "start_time_am":"2018-12-01T09:00:00Z",
         "end_time_am":"2018-12-01T12:00:00Z",
@@ -249,9 +249,9 @@
 |---------|----------|--------|
 | member_name_eng | string | ชื่อสมาชิกภาษาอังกฤษ |
 | email | string | อีเมล |
-| overtime_rate | float64 | อัตราค่าจ้างต่อจำนวนชั่วโมงการทำงานล่วงเวลา |
-| rate_per_day | float64 | อัตราค่าจ้างต่อวันการทำงาน |
-| rate_per_hour | float64 | อัตราค่าจ้างต่อจำนวนชั่วโมงการทำงาน |
+| overtime_rate | decimal(10,2) | อัตราค่าจ้างต่อจำนวนชั่วโมงการทำงานล่วงเวลา |
+| rate_per_day | decimal(10,2) | อัตราค่าจ้างต่อวันการทำงาน |
+| rate_per_hour | decimal(10,2) | อัตราค่าจ้างต่อจำนวนชั่วโมงการทำงาน |
 | year | integer | เดือนที่แสดงผลสรุปรวม  |
 | month | integer | ปีคริสต์ศักราชที่แสดงผลสรุปรวม |
 | incomes | Object | ค่าจ้างรายวัน |
@@ -270,8 +270,192 @@
 | description | string | คำอธิบายหัวข้องาน และสถานที่ทำ |
 | timesheet_id | string | เลข ID ของ timesheet |
 | total_hours | string | ผลรวมของชั่วโมงการทำงานต่อเดือน |
-| total_coaching_customer_charging | float64 | ผลรวมของรายได้จากการ Coaching |
-| total_coaching_payment_rate | float64 | ผลรวมของค่าจ้าง Coaching |
-| total_training_wage | float64 | ผลรวมของค่าจ้าง Training |
-| total_other_wage | float64 | ผลรวมของค่าจ้างประเภทอื่น |
-| payment_wage | float64 | ผลรวมของค่าจ้างทั้งหมด |
+| total_coaching_customer_charging | decimal(10,2) | ผลรวมของรายได้จากการ Coaching |
+| total_coaching_payment_rate | decimal(10,2) | ผลรวมของค่าจ้าง Coaching |
+| total_training_wage | decimal(10,2) | ผลรวมของค่าจ้าง Training |
+| total_other_wage | decimal(10,2) | ผลรวมของค่าจ้างประเภทอื่น |
+| payment_wage | decimal(10,2) | ผลรวมของค่าจ้างทั้งหมด |
+
+## API : Update Status Checking Transfer
+### คำอธิบาย
+อัพเดทสถานะของการโอนเงิน วันที่ทำการโอน และหมายเหตุ		
+
+### URL : /updateStatusCheckingTransfer			
+### METHOD: POST
+
+#### Request
+##### Body
+```json
+{
+    "transaction_id":"004201812siam_chamnankit",
+    "status":"โอนเงินเรียบร้อย",
+    "date":"30/12/2018",
+    "comment":"หักค่าส่งพัสดุ"
+}
+```
+
+| **Name**  | **Type**     | **Description**  |
+|---------|----------|--------|
+| transaction_id | string | เลข ID ของ transaction |
+| status | string | สถานะการโอนเงิน |
+| date | string  | วันที่โอนเงิน |
+| comment | string  | หมายเหตุ |
+
+#### Response
+##### Body
+```json
+// Success (status code: 200)
+```
+
+#### Error response
+```json
+// Failed (status code: 500)
+```
+
+## API : Delete Income Item
+### คำอธิบาย
+ลบบันทึกเงินค่าจ้างรายวันออกจาก database		
+
+### URL : /deleteIncomeItem			
+### METHOD: POST
+
+#### Request
+##### Body
+```json
+{
+    "id":47
+}
+```
+
+| **Name**  | **Type**     | **Description**  |
+|---------|----------|--------|
+| id | integer | เลข ID ของ income |
+
+#### Response
+##### Body
+```json
+// Success (status code: 200)
+```
+
+#### Error response
+```json
+// Failed (status code: 500)
+```
+
+## API : Update Member Details
+### คำอธิบาย
+อัพเดทรายละเอียดข้อมูลของสมาชิก		
+
+### URL : /updateMemberDetails			
+### METHOD: POST
+
+#### Request
+##### Body
+```json
+{
+    "id":10,
+    "member_name_th":"ภาณุมาศ แสนโท",
+    "member_name_eng":"Panumars Seanto",
+    "email":"panumars@scrum123.com",
+    "overtime_rate":2000.00,
+    "rate_per_day":15000.00,
+    "rate_per_hour":1875.00,
+    "salary":25000.00,
+    "income_tax_1":0.00,
+    "social_security":750.00,
+    "income_tax_53_percentage":5,
+    "travel_expense":1500.00,
+    "status":"salary"
+}
+```
+
+| **Name**  | **Type**     | **Description**  |
+|---------|----------|--------|
+| id | integer | เลข ID ของสมาชิก |
+| member_name_th | string | ชื่อสมาชิกภาษาไทย |
+| member_name_eng | string | ชื่อสมาชิกภาษาอังกฤษ |
+| email | string | อีเมล |
+| overtime_rate | decimal(10,2) | อัตราค่าจ้างต่อจำนวนชั่วโมงการทำงานล่วงเวลา |
+| rate_per_day | decimal(10,2) | อัตราค่าจ้างต่อวันการทำงาน |
+| rate_per_hour | decimal(10,2) | อัตราค่าจ้างต่อจำนวนชั่วโมงการทำงาน |
+| salary | decimal(10,2) | เงินเดือน |
+| income_tax_1 | decimal(10,2) | ภาษีที่หัก ณ ที่จ่าย ภ.ง.ด.1 |
+| social_security | decimal(10,2) | ค่าประกันสังคม |
+| income_tax_53_percentage | integer | ร้อยละภาษีที่หัก ณ ที่จ่าย ภ.ง.ด.53 |
+| travel_expense | decimal(10,2) | ค่าเบี้ยเลี้ยงการเดินทาง |
+| status | string | สถานะของการรับเงินเดือน |
+
+#### Response
+##### Body
+```json
+// Success (status code: 200)
+```
+
+#### Error response
+```json
+// Failed (status code: 500)
+
+## API: Show Member Details By ID
+### คำอธิบาย
+แสดงรายละเอียดเวลาการทำงานทั้งหมดในเดือนปีของสมาชิกที่กำหนด
+
+### URL: /showMemberDetailsByID
+### METHOD: POST
+
+#### Request
+##### Body
+```json
+{
+    "member_id": "006"
+}
+```
+
+| **Name**  | **Type**     | **Description**  |
+|---------|----------|--------|
+| member_id | string | เลข ID ของสมาชิก |
+
+#### Response
+##### Body
+```json
+// Success (status code: 200)
+[{
+    "id": 10,
+    "member_id": "006"
+    "company": "siam_chamnankit"
+    "member_name_th": "ภาณุมาศ แสนโท",
+    "member_name_eng": "Panumars Seanto",
+    "email": "panumars@scrum123.com",
+    "overtime_rate": 0.00,
+    "rate_per_day": 0.00,
+    "rate_per_hour": 0.00,
+    "salary": 0.00,
+    "income_tax_1": 0.00,
+    "social_security": 0.00,
+    "income_tax_53_percentage": 10,
+    "status":"wage",
+    "travel_expense":1500.00
+}]
+```
+
+#### Error response
+```json
+// Failed (status code: 500)
+```
+
+| **Name**  | **Type**     | **Description**  |
+|---------|----------|--------|
+| id | integer | เลข ID ของสมาชิก |
+| member_id | string | เลข ID ของสมาชิก |
+| company | string | บริษัท |
+| member_name_th | string | ชื่อสมาชิกภาษาไทย |
+| member_name_eng | string | ชื่อสมาชิกภาษาอังกฤษ |
+| email | string | อีเมล |
+| overtime_rate | decimal(10,2) | อัตราค่าจ้างต่อจำนวนชั่วโมงการทำงานล่วงเวลา |
+| rate_per_day | decimal(10,2) | อัตราค่าจ้างต่อวันการทำงาน |
+| rate_per_hour | decimal(10,2) | อัตราค่าจ้างต่อจำนวนชั่วโมงการทำงาน |
+| salary | decimal(10,2) | เงินเดือน |
+| income_tax_1 | decimal(10,2) | ภาษีที่หัก ณ ที่จ่าย ภ.ง.ด.1 |
+| social_security | decimal(10,2) | ค่าประกันสังคม |
+| income_tax_53_percentage | integer | ร้อยละภาษีที่หัก ณ ที่จ่าย ภ.ง.ด.53 |
+| travel_expense | decimal(10,2) | ค่าเบี้ยเลี้ยงการเดินทาง |
+| status | string | สถานะของการรับเงินเดือน |
