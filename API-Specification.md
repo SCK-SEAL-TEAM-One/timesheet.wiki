@@ -405,6 +405,7 @@
 #### Error response
 ```json
 // Failed (status code: 500)
+```
 
 
 
