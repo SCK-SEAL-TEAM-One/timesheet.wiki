@@ -80,6 +80,7 @@
 | comment | string | หมายเหตุ |
 
 
+
 ## API: Create Income
 ### คำอธิบาย
 บันทึกเงินค่าจ้างรายวันลง database
@@ -143,7 +144,9 @@
 // Failed (status code: 500)
 ```
 
-## API : Calculate Payment Summary
+
+
+## API: Calculate Payment Summary
 ### คำอธิบาย
 คำนวณค่าจ้างทั้งหมดที่ได้รับ		
 
@@ -176,6 +179,8 @@
 ```json
 // Failed (status code: 500)
 ```
+
+
 
 ## API: Show Timesheet By ID
 ### คำอธิบาย
@@ -276,7 +281,9 @@
 | total_other_wage | decimal(10,2) | ผลรวมของค่าจ้างประเภทอื่น |
 | payment_wage | decimal(10,2) | ผลรวมของค่าจ้างทั้งหมด |
 
-## API : Update Status Checking Transfer
+
+
+## API: Update Status Checking Transfer
 ### คำอธิบาย
 อัพเดทสถานะของการโอนเงิน วันที่ทำการโอน และหมายเหตุ		
 
@@ -312,7 +319,9 @@
 // Failed (status code: 500)
 ```
 
-## API : Delete Income Item
+
+
+## API: Delete Income Item
 ### คำอธิบาย
 ลบบันทึกเงินค่าจ้างรายวันออกจาก database		
 
@@ -342,7 +351,9 @@
 // Failed (status code: 500)
 ```
 
-## API : Update Member Details
+
+
+## API: Update Member Details
 ### คำอธิบาย
 อัพเดทรายละเอียดข้อมูลของสมาชิก		
 
@@ -394,6 +405,8 @@
 #### Error response
 ```json
 // Failed (status code: 500)
+
+
 
 ## API: Show Member Details By ID
 ### คำอธิบาย
