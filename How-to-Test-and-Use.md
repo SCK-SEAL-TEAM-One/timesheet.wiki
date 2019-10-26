@@ -1,7 +1,7 @@
 # ขั้นตอนการ Test
 ****การทดสอบนี้ รองรับการทดสอบแค่ Linux กับ macOS เท่านั้น**
 
-## สิ่งที่ต้องเตรียม
+## เครื่องมือ
 | Tools | Version | Description |
 | --- | --- | --- |
 | docker | [18.03.0 Community Edition ขึ้นไป](https://docs.docker.com/install/) | ใช้สำหรับสร้างและรัน Container ของ Insurance Gateway |
@@ -73,18 +73,41 @@ $   docker exec -i my-mariadb mysql --user=root --password=root timesheet < atdd
 ```
 8. รันการทดสอบ acceptance test ด้วย newman
 ```sh
-$   newman run atdd/api/dsalak_loan_success.json -e atdd/api/environment/local_environment.json -d atdd/api/data/dsalak_success.json
+$   newman run atdd/api/showSummaryTimesheetSuccess.json
 ```
-9. รัน docker compose ภายในเครื่อง local เพื่อหยุดและลบ container ที่ใช้จำลอง my-timesheet และ my-mariadb
+```sh
+$   newman run atdd/api/showTimeSheetByIDSuccess.json
+```
+```sh
+$   newman run atdd/api/updateStatusCheckingTransferSuccess.json
+```
+```sh
+$   newman run atdd/api/deleteIncomeItemSuccess.json
+```
+```sh
+$   newman run atdd/api/showMemberDetailsByIDSuccess.json
+```
+```sh
+$   newman run atdd/api/updateMemberDetailsSuccess.json
+```
+
+9. รันการทดสอบ robot test ด้วย robot famework
+```sh
+$   robot atdd/ui/timesheet.robot
+```
+
+10. รัน docker compose ภายในเครื่อง local เพื่อหยุดและลบ container ที่ใช้จำลอง my-timesheet และ my-mariadb
 ```sh
 $   docker-compose down
 ```
 
 ## วิธีการใช้ Makefile script
-1. `make all` เป็นคำสั่งที่ใช้ run คำสั่งทั้งหมด analysis, unit_test, build-artifact, integration_test, acceptance_test
+1. `make all` เป็นคำสั่งที่ใช้ run คำสั่งทั้งหมด analysis, unit_test, build-artifact, integration_test, acceptance_test, robot_test
 2. `make analysis` เป็นคำสั่งในการตรวจสอบ code 
 3. `make unit_test` เป็นคำสั่งการ run unit test
 4. `make build_artifact` เป็นคำสั่งการ build image docker
 5. `make integration_test` เป็นคำสั่งการ run integrate test ฟังก์ชันการทำงานในชั้นของ repository ที่มีการเชื่อมต่อกับ Datatbase
-6. `make acceptance_test` เป็นคำสั่งการ run acceptance test ด้วย newman
-7. `make down` เป็นคำสั่ง down service ของ docker
+6. `make acceptance_test` เป็นคำสั่งการ run acceptance test
+7. `robot_test` เป็นคำสั่งการ run robot test
+8. `make down` เป็นคำสั่ง down service ของ docker
+9. `make seed` เป็นคำสั่งในการ seed ข้อมูลสำหรับทดสอบลงใน database
