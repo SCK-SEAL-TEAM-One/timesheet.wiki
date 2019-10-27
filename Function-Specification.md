@@ -273,6 +273,7 @@
 | Description | work at SCK |
 
 | **Output**  | **Example**  |
+| -------------|:------------|
 | TotalHours | 120:00:00 |
 
 ## 5. Function name : CalculateTotalCoachingCustomerCharging
