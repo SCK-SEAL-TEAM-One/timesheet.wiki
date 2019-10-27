@@ -1,7 +1,7 @@
 ## API Specification
 1. POST NAME : [/showSummaryTimesheet](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/API-Specification#api-showsummarytimesheet)
 2. POST NAME : [/addIncomeItem](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/API-Specification#api-createincome)
-3. POST NAME : [/calculatePayment](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/API-Specification#api--calculatepaymentsummary)
+3. POST NAME : [/calculatePayment](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/API-Specification#api-calculatepaymentsummary)
 4. POST NAME : [/showSummaryTimesheetByID](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/API-Specification#api-showtimesheetbyid)
 5. POST NAME : [/updateStatusCheckingTransfer](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/API-Specification#api-updatestatuscheckingtransfer)
 6. POST NAME : [/deleteIncomeItem](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/API-Specification#api-deleteincomeitem)
