@@ -11,7 +11,7 @@
 4. API ShowSummaryTimesheetByID
 
 ## Data Dictionary
-1. members
-2. timesheets
-3. transactions
-4. incomes
+1. [members](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/Database-and-Data-Dictionary#table-name--members)
+2. [incomes](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/Database-and-Data-Dictionary#table-name--incomes)
+3. [timesheets](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/Database-and-Data-Dictionary#table-name--timesheets)
+4. [transactions](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/Database-and-Data-Dictionary#table-name--transactions)
