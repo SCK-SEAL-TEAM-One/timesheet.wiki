@@ -555,3 +555,296 @@
 | NetWage | 67500.00 |
 | NetTransfer | 142500.00 |
 | StatusCheckingTransfer | รอการตรวจสอบ |
+
+## 13. Function name : CalculateTotalCoachingPaymentRateByCompany
+**Input** : `incomeList, company`
+
+**Step** :
+
+1. นำ `incomeList` มาวนลูปเพื่อบวกค่า Coaching Payment Rate โดยมีเงื่อนไขว่าค่าจ้างรายวันตรงกับ `company` ที่ส่งค่ามา
+
+**Output** : `totalCoachingPaymentRate`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| incomeList | list |
+| ID | 10 |
+| MemberID | 002 |
+| Month | 12 |
+| Year | 2019 |
+| StartTimeAM | 09:00:00 |
+| EndTimeAM | 12:00:00 |
+| StartTimePM | 13:00:00 |
+| EndTimePM | 18:00:00 |
+| Overtime | 0 |
+| TotalHours | 08:00:00 |
+| CoachingCustomerCharging | 0.00 |
+| CoachingPaymentRate | 10000.00 |
+| TrainingWage | 0.00 |
+| OtherWage | 0.00 |
+| Company | siam_chamnankit |
+| Description | work at SCK |
+
+| **Output**  | **Example**  |
+| -------------|:------------|
+| TotalCoachingPaymentRate | 10000.00 |
+
+## 14. Function name : CalculateTotalTrainingWageByCompany
+**Input** : `incomeList, company`
+
+**Step** :
+
+1. นำ `incomeList` มาวนลูปเพื่อบวกค่า Training Wage โดยมีเงื่อนไขว่าค่าจ้างรายวันตรงกับ `company` ที่ส่งค่ามา
+
+**Output** : `totalTrainingWage`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| incomeList | list |
+| ID | 10 |
+| MemberID | 002 |
+| Month | 12 |
+| Year | 2019 |
+| StartTimeAM | 09:00:00 |
+| EndTimeAM | 12:00:00 |
+| StartTimePM | 13:00:00 |
+| EndTimePM | 18:00:00 |
+| Overtime | 0 |
+| TotalHours | 08:00:00 |
+| CoachingCustomerCharging | 0.00 |
+| CoachingPaymentRate | 0.00 |
+| TrainingWage | 10000.00 |
+| OtherWage | 0.00 |
+| Company | siam_chamnankit |
+| Description | work at SCK |
+
+| **Output**  | **Example**  |
+| -------------|:------------|
+| TotalTrainingWage | 10000.00 |
+
+## 15. Function name : CalculateTotalOtherWageByCompany
+**Input** : `incomeList, company, travelExpense`
+
+**Step** :
+
+1. นำ `incomeList` มาวนลูปเพื่อบวกค่า Other Wage โดยมีเงื่อนไขว่าค่าจ้างรายวันตรงกับ `company` ที่ส่งค่ามา
+2. ส่งค่า Other Wage บวกกับค่าเดินทางเพิ่มเติมกลับไป
+
+**Output** : `totalOtherWage`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| incomeList | list |
+| ID | 10 |
+| MemberID | 002 |
+| Month | 12 |
+| Year | 2019 |
+| StartTimeAM | 09:00:00 |
+| EndTimeAM | 12:00:00 |
+| StartTimePM | 13:00:00 |
+| EndTimePM | 18:00:00 |
+| Overtime | 0 |
+| TotalHours | 08:00:00 |
+| CoachingCustomerCharging | 0.00 |
+| CoachingPaymentRate | 0.00 |
+| TrainingWage | 0.00 |
+| OtherWage | 5000.00 |
+| Company | siam_chamnankit |
+| Description | work at SCK |
+
+| **Output**  | **Example**  |
+| -------------|:------------|
+| TotalOtherWage | 6500.00 |
+
+## 16. Function name : CalculateNetSalary
+**Input** : `salary, incomeTax1, socialSecurity`
+
+**Step** :
+
+1. หาค่าเงินเดือนสุทธิจากการนำเงินเดือนหัก ณ ที่จ่าย ภ.ง.ด.1 และหักค่าประกันสังคม
+
+**Output** : `netSalary`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| Salary | 80000.00 |
+| IncomeTax1 | 5000.00 |
+| SocialSecurity | 0.00 |
+
+| **Output**  | **Example**  |
+| -------------|:------------|
+| NetSalary | 75000.00 |
+
+## 17. Function name : CalculateWage
+**Input** : `paymentWage, salary`
+
+**Step** :
+
+1. หาค่าจ้างจากเงื่อนไขถ้าค่าแรงมากกว่าหรือเท่ากับเงินเดือน ค่าจ้างเท่ากับค่าแรงลบกับเงินเดือน ถ้าน้อยกว่าค่าจ้างเท่ากับค่าแรง
+
+**Output** : `wage`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| PaymentWage | 155000.00 |
+| Salary | 80000.00 |
+
+| **Output**  | **Example**  |
+| -------------|:------------|
+| Wage | 75000.00 |
+
+## 18. Function name : CalculateIncomeTax53
+**Input** : `wage, incomeTax53Percentag`
+
+**Step** :
+
+1. หาค่าหัก ณ ที่จ่าย ภ.ง.ด. 53 จากค่าจ้างคูณด้วยร้อยละของหัก ณ ที่จ่าย ภ.ง.ด. 53
+
+**Output** : `incomeTax53`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| Wage | 40000.00 |
+| IncomeTax53Percentag | 10 |
+
+| **Output**  | **Example**  |
+| -------------|:------------|
+| IncomeTax53 | 4000.00 |
+
+## 19. Function name : CalculateNetWage
+**Input** : `incomeTax53Percentage, paymentWage, salary`
+
+**Step** :
+
+1. คำนวณหาเงินค่าจ้าง โดยเรียกฟังก์ชัน `calculateWage(paymentWage, salary))`
+2. คำนวณหาเงินค่าหัก ณ ที่จ่าย ภ.ง.ด. 53 โดยเรียกฟังก์ชัน `calculateIncomeTax53(wage, incomeTax53Percentage)`
+3. ส่งเงินค่าจ้างสุทธิกลับไปโดยนำเงินค่าจ้างลบกับค่าหัก ณ ที่จ่าย ภ.ง.ด. 53
+
+**Output** : `netWage`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| IncomeTax53Percentag | 10 |
+| PaymentWage | 155000.00 |
+| Salary | 80000.00 |
+
+| **Output**  | **Example**  |
+| -------------|:------------|
+| NetWage | 67500.00 |
+
+## 20. Function name : CalculateNetTransfer
+**Input** : `transactionTimesheetList`
+
+**Step** :
+
+1. หายอดโอนสุทธิจากเงินเดือนสุทธิลบกับค่าจ้างสุทธิ
+
+**Output** : `netWage`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| NetSalary | 75000.00 |
+| NetWage | 67500.00 |
+
+| **Output**  | **Example**  |
+| -------------|:------------|
+| NetTransfer | 142500.00 |
+
+## 21. Function name : VerifyTransactionTimsheet
+**Input** : `transactionTimesheetList`
+
+**Step** :
+
+1. นำ `transactionID` ที่มาจาก `memberID, year, month` ไป query นับจำนวนที่พบถ้ามีค่าเป็น 0 ให้สร้าง `transactionTimesheet` ใน Database `transactions` โดยเรียกฟังก์ชัน `CreateTransactionTimsheet(transactionTimesheet, transactionID)`
+2. ถ้าพบจำนวนมากกว่า 0 ให้อัปเดตค่าใน Database `transactions` โดยเรียกฟังก์ชัน `UpdateTransactionTimsheet(transactionTimesheet, transactionID)`
+
+**Output** : `error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| TransactionTimesheetList | list |
+| MemberID | 001 |
+| MemberNameTH | ประธาน ด่านสกุลเจริญกิจ |
+| Month | 12 |
+| Year | 2019 |
+| Company | siam_chamnankit |
+| Coaching | 85000.00 |
+| Training | 30000.00 |
+| Other | 40000.00 |
+| TotalIncomes | 155000.00 |
+| Salary | 80000.00 |
+| IncomeTax1 | 5000.00 |
+| SocialSecurity | 0.00 |
+| NetSalary | 75000.00 |
+| Wage | 75000.00 |
+| IncomeTax53Percentage | 10 |
+| IncomeTax53 | 7500.00 |
+| NetWage | 67500.00 |
+| NetTransfer | 142500.00 |
+| StatusCheckingTransfer | รอการตรวจสอบ |
+
+## 22. Function name : CreateTransactionTimsheet
+**Input** : `transactionTimesheet, transactionID`
+
+**Step** :
+
+1. บันทึก `transactionTimesheet` ลงใน Database `transactions` โดยบันทึก `id` เป็น `transactionID`
+
+**Output** : `error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| TransactionTimesheet | Object |
+| MemberID | 001 |
+| MemberNameTH | ประธาน ด่านสกุลเจริญกิจ |
+| Month | 12 |
+| Year | 2019 |
+| Company | siam_chamnankit |
+| Coaching | 85000.00 |
+| Training | 30000.00 |
+| Other | 40000.00 |
+| TotalIncomes | 155000.00 |
+| Salary | 80000.00 |
+| IncomeTax1 | 5000.00 |
+| SocialSecurity | 0.00 |
+| NetSalary | 75000.00 |
+| Wage | 75000.00 |
+| IncomeTax53Percentage | 10 |
+| IncomeTax53 | 7500.00 |
+| NetWage | 67500.00 |
+| NetTransfer | 142500.00 |
+| StatusCheckingTransfer | รอการตรวจสอบ |
+| TransactionID | 001201912siam_chamnankit |
+
+## 23. Function name : UpdateTransactionTimsheet
+**Input** : `transactionTimesheet, transactionID`
+
+**Step** :
+
+1. อัปเดต `transactionTimesheet` ลงใน Database `transactions` ที่ `id` เป็น `transactionID`
+
+**Output** : `error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| TransactionTimesheet | Object |
+| MemberID | 001 |
+| MemberNameTH | ประธาน ด่านสกุลเจริญกิจ |
+| Month | 12 |
+| Year | 2019 |
+| Company | siam_chamnankit |
+| Coaching | 85000.00 |
+| Training | 30000.00 |
+| Other | 40000.00 |
+| TotalIncomes | 155000.00 |
+| Salary | 80000.00 |
+| IncomeTax1 | 5000.00 |
+| SocialSecurity | 0.00 |
+| NetSalary | 75000.00 |
+| Wage | 75000.00 |
+| IncomeTax53Percentage | 10 |
+| IncomeTax53 | 7500.00 |
+| NetWage | 67500.00 |
+| NetTransfer | 142500.00 |
+| StatusCheckingTransfer | รอการตรวจสอบ |
+| TransactionID | 001201912siam_chamnankit |
