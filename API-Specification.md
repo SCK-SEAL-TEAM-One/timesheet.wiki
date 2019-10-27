@@ -1,4 +1,4 @@
-## API: Show Summary Timesheet
+## API: ShowSummaryTimesheet
 ### คำอธิบาย
 แสดงสรุปผลค่าจ้างทั้งหมดในเดือนปีที่กำหนด
 
@@ -81,7 +81,7 @@
 
 
 
-## API: Create Income
+## API: CreateIncome
 ### คำอธิบาย
 บันทึกเงินค่าจ้างรายวันลง database
 
@@ -146,7 +146,7 @@
 
 
 
-## API: Calculate Payment Summary
+## API: CalculatePaymentSummary
 ### คำอธิบาย
 คำนวณค่าจ้างทั้งหมดที่ได้รับ		
 
@@ -182,7 +182,7 @@
 
 
 
-## API: Show Timesheet By ID
+## API: ShowTimesheetByID
 ### คำอธิบาย
 แสดงรายละเอียดเวลาการทำงานทั้งหมดในเดือนปีของสมาชิกที่กำหนด
 
@@ -283,7 +283,7 @@
 
 
 
-## API: Update Status Checking Transfer
+## API: UpdateStatusCheckingTransfer
 ### คำอธิบาย
 อัพเดทสถานะของการโอนเงิน วันที่ทำการโอน และหมายเหตุ		
 
@@ -321,7 +321,7 @@
 
 
 
-## API: Delete Income Item
+## API: DeleteIncomeItem
 ### คำอธิบาย
 ลบบันทึกเงินค่าจ้างรายวันออกจาก database		
 
@@ -353,7 +353,7 @@
 
 
 
-## API: Update Member Details
+## API: UpdateMemberDetails
 ### คำอธิบาย
 อัพเดทรายละเอียดข้อมูลของสมาชิก		
 
@@ -409,7 +409,7 @@
 
 
 
-## API: Show Member Details By ID
+## API: ShowMemberDetailsByID
 ### คำอธิบาย
 แสดงรายละเอียดเวลาการทำงานทั้งหมดในเดือนปีของสมาชิกที่กำหนด
 
