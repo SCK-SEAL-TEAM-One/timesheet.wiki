@@ -19,7 +19,7 @@
 | status | string |สถานะของการรับเงินเดือน | Salary |
 | travel_expense | decimal(10,2) | ค่าเบี้ยเลี้ยงการเดินทาง | 1500.00 |
 
-### Table name : customer_infos
+### Table name : incomes
 
 | **Name**  | **Type**     | **Description**  | **Example** |
 | ----------|:------------ |:---------------- |:-----------:|
