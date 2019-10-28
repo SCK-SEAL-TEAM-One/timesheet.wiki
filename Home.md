@@ -15,7 +15,7 @@
 4. API [ShowSummaryTimesheetByID](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/Function-Specification#api-showsummarytimesheetbyid)
 5. API [UpdateStatusCheckingTransfer](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/Function-Specification#api-updatestatuscheckingtransfer)
 6. API [DeleteIncomeItem](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/Function-Specification#api-deleteincomeitem)
-7. API UpdateMemberDetails
+7. API [UpdateMemberDetails](https://github.com/SCK-SEAL-TEAM-One/timesheet/wiki/Function-Specification#api-updatememberdetails)
 8. API ShowMemberDetailsByID
 
 ## Data Dictionary
