@@ -1061,3 +1061,57 @@
 | **Input**  | **Example**  |
 | -------------|:------------|
 | IncomeID | 48 |
+
+# API: UpdateMemberDetails
+## 1. Function name : UpdateMemberDetailsHandler
+**Input** : `Member`
+
+**Step** :
+
+1. แปลงข้อมูลที่รับจาก API เข้า struct `Member`
+2. อัปเดตข้อมูลพนักงานใน Database `members` โดยเรียกฟังก์ชัน `UpdateMemberDetails(member)`
+
+**Output** : `error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| ID | 1 |
+| MemberID | 001 |
+| Company | siam_chamnankit |
+| MemberNameTH | ประธาน ด่านสกุลเจริญกิจ |
+| MemberNameENG | Prathan Dansakulcharoenkit |
+| Email | prathan@scrum123.com |
+| OvertimeRate | 0.00 |
+| RatePerDay | 15000.00 |
+| RatePerHour | 1875.00 |
+| Salary | 80000.00 |
+| IncomeTax1 | 5000.00 |
+| SocialSecurity | 0.00 |
+| IncomeTax53Percentage | 10 |
+| TravelExpense | 0.00 |
+
+## 2. Function name : UpdateMemberDetails
+**Input** : `Member`
+
+**Step** :
+
+1. อัปเดตข้อมูลพนักงานใน Database `members` ด้วย `id` เท่ากับ `id`
+
+**Output** : `error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| ID | 1 |
+| MemberID | 001 |
+| Company | siam_chamnankit |
+| MemberNameTH | ประธาน ด่านสกุลเจริญกิจ |
+| MemberNameENG | Prathan Dansakulcharoenkit |
+| Email | prathan@scrum123.com |
+| OvertimeRate | 0.00 |
+| RatePerDay | 15000.00 |
+| RatePerHour | 1875.00 |
+| Salary | 80000.00 |
+| IncomeTax1 | 5000.00 |
+| SocialSecurity | 0.00 |
+| IncomeTax53Percentage | 10 |
+| TravelExpense | 0.00 |
