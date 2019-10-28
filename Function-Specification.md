@@ -1115,3 +1115,68 @@
 | SocialSecurity | 0.00 |
 | IncomeTax53Percentage | 10 |
 | TravelExpense | 0.00 |
+
+# API: ShowMemberDetailsByID
+## 1. Function name : ShowMemberDetailsByIDHandler
+**Input** : `MemberRequest`
+
+**Step** :
+
+1. แปลงข้อมูลที่รับจาก API เข้า struct `MemberRequest`
+2. ดึงข้อมูลพนักงานใน Database `members` โดยเรียกฟังก์ชัน `GetMemberByID(memberID)`
+
+**Output** : `memberList`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| MemberID | 001 |
+
+| **Output**  | **Example**  |
+| -------------|:------------|
+| Member | list |
+| ID | 1 |
+| MemberID | 001 |
+| Company | siam_chamnankit |
+| MemberNameTH | ประธาน ด่านสกุลเจริญกิจ |
+| MemberNameENG | Prathan Dansakulcharoenkit |
+| Email | prathan@scrum123.com |
+| OvertimeRate | 0.00 |
+| RatePerDay | 15000.00 |
+| RatePerHour | 1875.00 |
+| Salary | 80000.00 |
+| IncomeTax1 | 5000.00 |
+| SocialSecurity | 0.00 |
+| IncomeTax53Percentage | 10 |
+| TravelExpense | 0.00 |
+
+## 2. Function name : GetMemberByID
+**Input** : `memberID`
+
+**Step** :
+
+1. ดึงข้อมูลพนักงานใน Database `members` ด้วย `memberID`
+2. นำข้อมูลค่าจ้างรายวันทั้งหมดใส่ struct `Member`
+
+**Output** : `Member`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| MemberID | 001 |
+
+| **Output**  | **Example**  |
+| -------------|:------------|
+| Member | list |
+| ID | 1 | 
+| MemberID | 001 |
+| Company | siam_chamnankit |
+| MemberNameTH | ประธาน ด่านสกุลเจริญกิจ |
+| MemberNameENG | Prathan Dansakulcharoenkit |
+| Email | prathan@scrum123.com |
+| OvertimeRate | 0.00 |
+| RatePerDay | 15000.00 |
+| RatePerHour | 1875.00 |
+| Salary | 80000.00 |
+| IncomeTax1 | 5000.00 |
+| SocialSecurity | 0.00 |
+| IncomeTax53Percentage | 10 |
+| TravelExpense | 0.00 |
