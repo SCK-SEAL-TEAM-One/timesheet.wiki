@@ -848,3 +848,154 @@
 | NetTransfer | 142500.00 |
 | StatusCheckingTransfer | รอการตรวจสอบ |
 | TransactionID | 001201912siam_chamnankit |
+
+# API: ShowSummaryTimesheetByID
+## 1. Function name : GetSummaryByIDHandler
+**Input** : `TimesheetRequest`
+
+**Step** :
+
+1. แปลงข้อมูลที่รับจาก API เข้า struct `TimesheetRequest`
+2. ดึงข้อมูลสรุปค่าจ้างในเดือนปีนั้น โดยเรียกฟังก์ชัน `GetSummaryByID(memberID, year, month)`
+3. ส่งสรุปค่าจ้างในเดือนปีนั้นกลับไป
+
+**Output** : `SummaryTimesheet`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| MemberID | 003 |
+| Year | 2019 |
+| Month | 12 |
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| SummaryTimesheet | Object |
+| MemberNameENG | Somkiat Puisungnoen |
+| Email | somkiat@scrum123.com |
+| OvertimeRate | 0.00 |
+| RatePerDay | 15000.00 |
+| RatePerHour | 1875.00 |
+| Year | 2019 |
+| Month | 12 |
+| Incomes | list |
+| ID | 61 |
+| MemberID | 003 |
+| Month | 12 |
+| Year | 2019 |
+| Day | 1 |
+| StartTimeAM | 09:00:00 |
+| EndTimeAM | 12:00:00 |
+| StartTimePM | 13:00:00 |
+| EndTimePM | 18:00:00 |
+| Overtime | 0 |
+| TotalHours | 08:00:00 |
+| CoachingCustomerCharging | 0.00 |
+| CoachingPaymentRate | 0.00 |
+| TrainingWage | 10000.00 |
+| OtherWage | 0.00 |
+| Company | shuhari |
+| Description | Technical Excellence at Khonkean |
+| TimesheetID | 003201912 |
+| TotalHours | 16:00:00 |
+| TotalCoachingCustomerCharging | 0.00 |
+| TotalCoachingPaymentRate | 0.00 |
+| TotalTrainigWage | 80000.00 |
+| TotalOtherWage | 0.00 |
+| PaymentWage | 80000.00 |
+
+## 2. Function name : GetSummaryByID
+**Input** : `memberID , year, month`
+
+**Step** :
+
+1. ดึงข้อมูลพนักงานจาก Database `members` โดยเรียกฟังก์ชัน `GetMemberByID(memberID)`
+2. ดึงข้อมูลค่าจ้างรายวันจาก Database `incomes` โดยเรียกฟังก์ชัน `GetIncomes(memberID, year, month)`
+3. ดึงข้อมูลสรุปสรุปค่าจ้างในเดือนปีนั้น โดยเรียกฟังก์ชัน `GetTimesheet(memberID, year, month)` 
+4. ถ้าไม่มีสรุปค่าจ้างในเดือนปีนั้นให้สร้างสรุปค่าจ้างใน Database `timesheets` โดยเรียกฟังก์ชัน `CreateTimesheet(memberID, year, month)`
+5. ส่งข้อมูลพนักงาน ค่าจ้างรายวัน และสรุปค่าจ้างใส่ struct `SummaryTimesheet` กลับไป
+
+**Output** : `SummaryTimesheet, error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| MemberID | 003 |
+| Year | 2019 |
+| Month | 12 |
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| SummaryTimesheet | Object |
+| MemberNameENG | Somkiat Puisungnoen |
+| Email | somkiat@scrum123.com |
+| OvertimeRate | 0.00 |
+| RatePerDay | 15000.00 |
+| RatePerHour | 1875.00 |
+| Year | 2019 |
+| Month | 12 |
+| Incomes | list |
+| ID | 61 |
+| MemberID | 003 |
+| Month | 12 |
+| Year | 2019 |
+| Day | 1 |
+| StartTimeAM | 09:00:00 |
+| EndTimeAM | 12:00:00 |
+| StartTimePM | 13:00:00 |
+| EndTimePM | 18:00:00 |
+| Overtime | 0 |
+| TotalHours | 08:00:00 |
+| CoachingCustomerCharging | 0.00 |
+| CoachingPaymentRate | 0.00 |
+| TrainingWage | 10000.00 |
+| OtherWage | 0.00 |
+| Company | shuhari |
+| Description | Technical Excellence at Khonkean |
+| TimesheetID | 003201912 |
+| TotalHours | 16:00:00 |
+| TotalCoachingCustomerCharging | 0.00 |
+| TotalCoachingPaymentRate | 0.00 |
+| TotalTrainigWage | 80000.00 |
+| TotalOtherWage | 0.00 |
+| PaymentWage | 80000.00 |
+
+## 3. Function name : GetTimesheet
+**Input** : `memberID , year, month`
+
+**Step** :
+
+1. นำ `timesheetID` ที่มาจาก `memberID, year, month` ไปดึงข้อมูลสรุปสรุปค่าจ้างในเดือนปีนั้น จาก Database `timesheets`
+2. นำข้อมูลที่ได้มาใส่ struct `Timesheet`
+
+**Output** : `Timesheet, error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| MemberID | 003 |
+| Year | 2019 |
+| Month | 12 |
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| Timesheet | Object |
+| ID | 003201912 |
+| TotalHours | 16:00:00 |
+| TotalCoachingCustomerCharging | 0.00 |
+| TotalCoachingPaymentRate | 0.00 |
+| TotalTrainigWage | 80000.00 |
+| TotalOtherWage | 0.00 |
+| PaymentWage | 80000.00 |
+
+## 4. Function name : CreateTimesheet
+**Input** : `memberID , year, month`
+
+**Step** :
+
+1. นำ `timesheetID` ที่มาจาก `memberID, year, month` และ `memberID, year, month` ไปบันทึกลง Database `timesheets`
+
+**Output** : `error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| MemberID | 003 |
+| Year | 2019 |
+| Month | 12 |
