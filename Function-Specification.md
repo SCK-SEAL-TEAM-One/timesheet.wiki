@@ -1033,3 +1033,31 @@
 | Status | โอนเงินเรียบร้อยแล้ว |
 | Date | 30/12/2019 |
 | Comment | หักค่าตั๋วเครื่องบิน |
+
+# API: DeleteIncomeItem
+## 1. Function name : DeleteIncomeHandler
+**Input** : `DeleteIncomeRequest`
+
+**Step** :
+
+1. แปลงข้อมูลที่รับจาก API เข้า struct `DeleteIncomeRequest`
+2. ลบข้อมูลค่าจ้างรายวันออกจาก Database `incomes` โดยเรียกฟังก์ชัน `DeleteIncome(incomeID)`
+
+**Output** : `error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| IncomeID | 48 |
+
+## 2. Function name : DeleteIncome
+**Input** : `incomeID`
+
+**Step** :
+
+1. ลบข้อมูลค่าจ้างรายวันออกจาก Database `incomes` โดยเรียกฟังก์ชัน `DeleteIncome(incomeID)` ด้วย `id` เท่ากับ `incomeID`
+
+**Output** : `error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| IncomeID | 48 |
