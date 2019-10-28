@@ -867,7 +867,7 @@
 | Year | 2019 |
 | Month | 12 |
 
-| **Input**  | **Example**  |
+| **Output**  | **Example**  |
 | -------------|:------------|
 | SummaryTimesheet | Object |
 | MemberNameENG | Somkiat Puisungnoen |
@@ -922,7 +922,7 @@
 | Year | 2019 |
 | Month | 12 |
 
-| **Input**  | **Example**  |
+| **Output**  | **Example**  |
 | -------------|:------------|
 | SummaryTimesheet | Object |
 | MemberNameENG | Somkiat Puisungnoen |
@@ -974,7 +974,7 @@
 | Year | 2019 |
 | Month | 12 |
 
-| **Input**  | **Example**  |
+| **Output**  | **Example**  |
 | -------------|:------------|
 | Timesheet | Object |
 | ID | 003201912 |
