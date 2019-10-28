@@ -1,4 +1,4 @@
-# API: Show Summary Timesheet
+# API: ShowSummaryTimesheet
 ## 1. Function name : GetSummaryHandler
 **Input** : `Date`
 
@@ -78,7 +78,7 @@
 | NetTransfer | 142500.00 |
 | StatusCheckingTransfer | รอการตรวจสอบ |
 
-# API: Create Income
+# API: CreateIncome
 ## 1. Function name : CreateIncomeHandler
 **Input** : `IncomeRequest`
 
@@ -138,7 +138,7 @@
 | Company | siam_chamnankit |
 | Description | 2 Days Agile Project Management |
 
-# API: Calculate Payment Summary
+# API: CalculatePaymentSummary
 ## 1. Function name : CalculatePaymentHandler
 **Input** : `CalculatePaymentRequest`
 
