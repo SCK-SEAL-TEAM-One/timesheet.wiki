@@ -999,3 +999,37 @@
 | MemberID | 003 |
 | Year | 2019 |
 | Month | 12 |
+
+# API: UpdateStatusCheckingTransfer
+## 1. Function name : UpdateStatusCheckingTransferHandler
+**Input** : `UpdateStatusRequest`
+
+**Step** :
+
+1. แปลงข้อมูลที่รับจาก API เข้า struct `UpdateStatusRequest`
+2. อัปเดตข้อมูลถานะการโอน วันที่โอน และหมายเหตุ ลง Database `transations` โดยเรียกฟังก์ชัน `UpdateStatusTransfer(transactionID, status, date, comment)`
+
+**Output** : `error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| TransactionID | 004201912siam_chamnankit |
+| Status | โอนเงินเรียบร้อยแล้ว |
+| Date | 30/12/2019 |
+| Comment | หักค่าตั๋วเครื่องบิน |
+
+## 2. Function name : UpdateStatusCheckingTransferHandler
+**Input** : `transactionID, status, date, comment`
+
+**Step** :
+
+1. อัปเดตข้อมูลถานะการโอน วันที่โอน และหมายเหตุ ลง Database `transations` ด้วย `id` เท่ากับ `transactionID`
+
+**Output** : `error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| TransactionID | 004201912siam_chamnankit |
+| Status | โอนเงินเรียบร้อยแล้ว |
+| Date | 30/12/2019 |
+| Comment | หักค่าตั๋วเครื่องบิน |
