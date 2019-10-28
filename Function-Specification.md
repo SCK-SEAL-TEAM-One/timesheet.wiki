@@ -958,7 +958,75 @@
 | TotalOtherWage | 0.00 |
 | PaymentWage | 80000.00 |
 
-## 3. Function name : GetTimesheet
+## 3. Function name : GetMemberByID
+**Input** : `memberID`
+
+**Step** :
+
+1. ดึงข้อมูลพนักงานใน Database `members` ด้วย `memberID`
+2. นำข้อมูลค่าจ้างรายวันทั้งหมดใส่ struct `Member`
+
+**Output** : `Member`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| MemberID | 001 |
+
+| **Output**  | **Example**  |
+| -------------|:------------|
+| Member | list |
+| ID | 1 | 
+| MemberID | 001 |
+| Company | siam_chamnankit |
+| MemberNameTH | ประธาน ด่านสกุลเจริญกิจ |
+| MemberNameENG | Prathan Dansakulcharoenkit |
+| Email | prathan@scrum123.com |
+| OvertimeRate | 0.00 |
+| RatePerDay | 15000.00 |
+| RatePerHour | 1875.00 |
+| Salary | 80000.00 |
+| IncomeTax1 | 5000.00 |
+| SocialSecurity | 0.00 |
+| IncomeTax53Percentage | 10 |
+| TravelExpense | 0.00 |
+
+## 4. Function name : GetIncomes
+**Input** : `memberID, year, month`
+
+**Step** :
+
+1. ดึงข้อมูลค่าจ้างรายวันในเดือนปีนั้นใน Database `incomes` ด้วย `memberID, year, month`
+2. นำข้อมูลค่าจ้างรายวันทั้งหมดใส่ struct `Incomes`
+
+**Output** : `incomeList, error`
+
+| **Input**  | **Example**  |
+| -------------|:------------|
+| MemberID | 006 |
+| Year | 2018 |
+| Month | 12 |
+
+| **Output**  | **Example**  |
+| -------------|:------------|
+| incomeList | list |
+| ID | 58 |
+| MemberID | 006 |
+| Month | 12 |
+| Year | 2018 |
+| StartTimeAM | 09:00:00 |
+| EndTimeAM | 12:00:00 |
+| StartTimePM | 13:00:00 |
+| EndTimePM | 18:00:00 |
+| Overtime | 0 |
+| TotalHours | 08:00:00 |
+| CoachingCustomerCharging | 0.00 |
+| CoachingPaymentRate | 0.00 |
+| TrainingWage | 0.00 |
+| OtherWage | 0.00 |
+| Company | shuhari |
+| Description | work at SCK |
+
+## 5. Function name : GetTimesheet
 **Input** : `memberID , year, month`
 
 **Step** :
@@ -974,7 +1042,7 @@
 | Year | 2019 |
 | Month | 12 |
 
-| **Output**  | **Example**  |
+| **Input**  | **Example**  |
 | -------------|:------------|
 | Timesheet | Object |
 | ID | 003201912 |
@@ -985,7 +1053,7 @@
 | TotalOtherWage | 0.00 |
 | PaymentWage | 80000.00 |
 
-## 4. Function name : CreateTimesheet
+## 6. Function name : CreateTimesheet
 **Input** : `memberID , year, month`
 
 **Step** :
